@@ -66,7 +66,7 @@ const prices = [
     tag: "热门推荐",
     title: "精致洗剪",
     description: "适合需要修型、去浮毛和整体造型的宠物。",
-    price: "¥198",
+    price: "¥208",
     featured: true,
     items: ["全套基础洗护", "身体造型修剪", "深层梳毛与护毛", "护理状态反馈"]
   },
@@ -98,11 +98,36 @@ const reviews = [
     alt: "金毛头像",
     name: "可乐主人",
     text: "大狗洗得很细，脚底和尾巴都处理到了。价格提前说清楚，没有临时加一堆项目。"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=200&q=80",
+    alt: "贵宾犬头像",
+    name: "奶盖主人",
+    text: "第一次做造型前沟通得很细，会问平时散步、打理习惯和能接受的长度。修完不是模板感，脸型和腿型都很精神。"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=200&q=80",
+    alt: "橘猫头像",
+    name: "年糕主人",
+    text: "家里猫咪很抗拒吹风，美容师分段安抚，还会提前说明可能需要休息。接回家状态很放松，毛也顺了很多。"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=200&q=80",
+    alt: "柯基头像",
+    name: "豆包主人",
+    text: "预约时间很准，到店先检查皮肤和脚垫。洗完会把耳朵、指甲、掉毛情况说清楚，后续护理建议也很实用。"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=200&q=80",
+    alt: "猫咪头像",
+    name: "小满主人",
+    text: "店里没有浓重香味，环境干净明亮。中途收到照片很安心，回家后小满没有一直舔毛，说明产品比较温和。"
   }
 ];
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const reviewLoop = [...reviews, ...reviews];
 
   const showSlide = (index: number) => {
     setActiveSlide((index + environmentSlides.length) % environmentSlides.length);
@@ -144,6 +169,10 @@ export default function Home() {
                 <div className="stat">
                   <strong>4.9/5</strong>
                   <span>用户满意评分</span>
+                </div>
+                <div className="stat">
+                  <strong>10:00</strong>
+                  <span>到店时间至 20:00</span>
                 </div>
                 <div className="stat">
                   <strong>30min</strong>
@@ -258,21 +287,23 @@ export default function Home() {
               <h2 id="reviews-title">主人放心，毛孩也愿意再来。</h2>
               <p>真实门店网页可把这里替换为大众点评、小红书或私域客户评价截图。</p>
             </div>
-            <div className="review-grid">
-              {reviews.map((review) => (
-                <article className="review-card" key={review.name}>
-                  <div className="review-top">
-                    <div className="avatar">
-                      <Image src={review.image} alt={review.alt} width={58} height={58} />
+            <div className="review-carousel" aria-label="客户评价轮播">
+              <div className="review-track">
+                {reviewLoop.map((review, index) => (
+                  <article className="review-card" key={`${review.name}-${index}`}>
+                    <div className="review-top">
+                      <div className="avatar">
+                        <Image src={review.image} alt={review.alt} width={58} height={58} />
+                      </div>
+                      <div>
+                        <h3>{review.name}</h3>
+                        <div className="stars" aria-label="五星评价">★★★★★</div>
+                      </div>
                     </div>
-                    <div>
-                      <h3>{review.name}</h3>
-                      <div className="stars" aria-label="五星评价">★★★★★</div>
-                    </div>
-                  </div>
-                  <p>{review.text}</p>
-                </article>
-              ))}
+                    <p>{review.text}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -312,6 +343,7 @@ export default function Home() {
             <div className="contact-box" aria-label="预约联系方式">
               <div className="contact-row"><span>电</span><strong>电话：400-888-6620</strong></div>
               <div className="contact-row"><span>微</span><strong>微信：PAPAXIA-PET</strong></div>
+              <div className="contact-row"><span>时</span><strong>到店时间：10:00-20:00</strong></div>
               <div className="contact-row"><span>址</span><strong>地址：上海市宜川路街道陕西北路1620号</strong></div>
               <a className="primary-btn" href="tel:4008886620">拨打电话预约</a>
             </div>
